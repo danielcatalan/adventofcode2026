@@ -1,4 +1,4 @@
-use std::io::BufRead;
+use std::{collections::HashMap, io::BufRead};
 
 pub fn solution1<R: BufRead>(reader: R) -> usize {
     let positions = reader
@@ -41,8 +41,31 @@ fn pos_to_value(pos: char) -> isize {
     }
 }
 
-pub fn solution2<R: BufRead>(_reader: R) -> usize {
+pub fn solution2<R: BufRead>(reader: R) -> usize {
+    let positions = reader
+    .bytes()
+    .map(|b|b.expect("Could not get byte value"))
+    .map(|b| char::from(b));
+
+    // create counter of positions
+    let mut color_counter = HashMap::new();
+    for color in positions {
+        if color_valid(color){
+            let count = color_counter.entry(color).or_insert(0);
+            *count = *count + 1;
+
+        }
+        else{
+            panic!("char \'{color}\' is not a valid color");
+        }
+    }
     todo!()
+}
+pub fn color_valid(c: char) -> bool{
+    match c {
+        'r' | 'o' | 'y' | 'g' | 'b' | 'v' => true,
+        _ => false
+    }
 }
 
 #[cfg(test)]

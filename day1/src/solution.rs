@@ -37,7 +37,6 @@ pub fn solution1<R: BufRead>(reader: R) -> usize {
 
 pub fn solution2<R: BufRead>(reader: R) -> usize {
     let vcontainers = get_sorted_containers(reader);
-    let length = vcontainers.len();
     let a = vcontainers[0].id;
     let b = vcontainers[1].id;
     let c = vcontainers[2].id;

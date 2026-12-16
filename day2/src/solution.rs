@@ -41,7 +41,7 @@ fn pos_to_value(pos: char) -> isize {
     }
 }
 
-pub fn solution2<R: BufRead>(reader: R) -> usize {
+pub fn solution2<R: BufRead>(_reader: R) -> usize {
     todo!()
 }
 

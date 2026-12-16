@@ -2,7 +2,6 @@ mod parser;
 mod solution;
 
 use file2reader;
-use std::{fs::File, io::BufReader};
 
 fn main() {
     part1();

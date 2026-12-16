@@ -5,7 +5,7 @@ use file2reader;
 
 fn main() {
     part1();
-    part2();
+    // part2();
 }
 fn part1() {
     println!("Calculating solution1...\n");

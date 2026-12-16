@@ -1,4 +1,4 @@
-use std::{io::BufRead, net::ToSocketAddrs};
+use std::io::BufRead;
 
 pub fn solution1<R: BufRead>(reader: R) -> usize {
     let positions = reader
@@ -47,15 +47,17 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
 
 #[cfg(test)]
 mod tests {
-    use std::io::BufReader;
-
     use super::*;
+    use std::io::BufReader;
+    use test_case::test_case;
 
-    #[test]
-    fn test_example_part1() {
-        let input = "obbvb";
+    #[test_case("obbvb", 16; "example1")]
+    #[test_case("roygbv", 11; "example2")]
+    #[test_case("vbgyor", 30; "example3")]
+    #[test_case("vvvvvv", 35; "example3")]
+    fn test_part1(input: &str, expected: usize) {
         let reader = BufReader::new(input.as_bytes());
         let result = solution1(reader);
-        assert_eq!(16, result)
+        assert_eq!(expected, result)
     }
 }

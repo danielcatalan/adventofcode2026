@@ -20,6 +20,13 @@ dependencies = [
 ]
 
 [[package]]
+name = "day2"
+version = "0.1.0"
+dependencies = [
+ "file2reader",
+]
+
+[[package]]
 name = "file2reader"
 version = "0.1.0"
 

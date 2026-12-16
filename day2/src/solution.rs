@@ -31,12 +31,12 @@ fn calc_steps(current_pos: &char, next_pos: &char) -> usize {
 
 fn pos_to_value(pos: char) -> isize {
     match pos {
-        'r' => 1,
-        'o' => 2,
-        'y' => 3,
-        'g' => 4,
-        'b' => 5,
-        'v' => 6,
+        'r' => 0,
+        'o' => 1,
+        'y' => 2,
+        'g' => 3,
+        'b' => 4,
+        'v' => 5,
         _ => panic!("Unexpected char {pos}"),
     }
 }

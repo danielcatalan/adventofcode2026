@@ -4,7 +4,7 @@ version = "0.1.0"
 edition = "2024"
 
 [dependencies]
-file2reader = { path = "../file2reader" }
+adventutils = { path = "../adventutils" }
 
 [dev-dependencies]
 test-case = "3.4.1"

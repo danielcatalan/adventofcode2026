@@ -5,3 +5,4 @@ roygbv
 ```
 r -> rvbgyo
 o -> orvbgy
+b -> bgyorv

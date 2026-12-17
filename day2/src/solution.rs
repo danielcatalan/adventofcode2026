@@ -130,6 +130,17 @@ mod tests {
         assert_eq!(seq[3], 'b');
         assert_eq!(seq[4], 'g');
         assert_eq!(seq[5], 'y');
+        
+        //test 'b'
+        let seq = sequence('b');
+        assert_eq!(seq.len(), 6);
+        assert_eq!(seq[0], 'b');
+        assert_eq!(seq[1], 'g');
+        assert_eq!(seq[2], 'y');
+        assert_eq!(seq[3], 'o');
+        assert_eq!(seq[4], 'r');
+        assert_eq!(seq[5], 'v');
+
     }
 
 }

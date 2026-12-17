@@ -1,0 +1,20 @@
+use std::{fs::File, io::BufReader};
+
+
+pub fn runner<F>(day: usize, solutionnum: usize, solutionfn: F)
+where
+    F: Fn( BufReader<File>) -> usize
+{
+    println!("Calculating solution{solutionnum}...");
+    let filename = format!("day{day}/input.txt");
+    let reader = reader(&filename);
+    let solution = solutionfn(reader);
+    println!("Solution{solutionnum}: {solution}");
+
+    println!("...Done.\n")
+}
+
+pub fn reader(path: &str) -> BufReader<File> {
+    let f = File::open(path).unwrap();
+    BufReader::new(f)
+}

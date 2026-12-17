@@ -18,8 +18,8 @@ pub fn solution1<R: BufRead>(reader: R) -> usize {
 }
 
 fn calc_steps(current_pos: &char, next_pos: &char) -> usize {
-    let current_pos = pos_to_value(*current_pos);
-    let next_pos = pos_to_value(*next_pos);
+    let current_pos = color_to_value(*current_pos);
+    let next_pos = color_to_value(*next_pos);
 
     let diff = next_pos - current_pos;
     if diff < 1 {
@@ -29,7 +29,7 @@ fn calc_steps(current_pos: &char, next_pos: &char) -> usize {
     }
 }
 
-fn pos_to_value(pos: char) -> isize {
+fn color_to_value(pos: char) -> isize {
     match pos {
         'r' => 0,
         'o' => 1,
@@ -38,6 +38,18 @@ fn pos_to_value(pos: char) -> isize {
         'b' => 4,
         'v' => 5,
         _ => panic!("Unexpected char {pos}"),
+    }
+}
+
+fn value_to_color(val: isize) -> char{
+    match val{
+        0 => 'r',
+        1 => 'o',
+        2 => 'y',
+        3 => 'g',
+        4 => 'b',
+        5 => 'v',
+        _ => panic!("unexpected value {val}")
     }
 }
 
@@ -61,11 +73,24 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
     }
     todo!()
 }
+
 pub fn color_valid(c: char) -> bool{
     match c {
         'r' | 'o' | 'y' | 'g' | 'b' | 'v' => true,
         _ => false
     }
+}
+
+pub fn sequence(color: char) -> Vec<char>{
+    let c = color_to_value(color);
+
+    let mut seq = Vec::new();
+    for i in (1..=6).rev(){
+        let value = (color_to_value(color) + i) % 6;
+        seq.push(value_to_color(value));
+    }
+
+    seq
 }
 
 #[cfg(test)]
@@ -83,4 +108,28 @@ mod tests {
         let result = solution1(reader);
         assert_eq!(expected, result)
     }
+
+    #[test]
+    fn test_sequence() {
+        // test 'r'
+        let seq = sequence('r');
+        assert_eq!(seq.len(), 6);
+        assert_eq!(seq[0], 'r');
+        assert_eq!(seq[1], 'v');
+        assert_eq!(seq[2], 'b');
+        assert_eq!(seq[3], 'g');
+        assert_eq!(seq[4], 'y');
+        assert_eq!(seq[5], 'o');
+
+        //test 'o'
+        let seq = sequence('o');
+        assert_eq!(seq.len(), 6);
+        assert_eq!(seq[0], 'o');
+        assert_eq!(seq[1], 'r');
+        assert_eq!(seq[2], 'v');
+        assert_eq!(seq[3], 'b');
+        assert_eq!(seq[4], 'g');
+        assert_eq!(seq[5], 'y');
+    }
+
 }

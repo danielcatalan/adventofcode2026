@@ -59,7 +59,8 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
     .map(|b|b.expect("Could not get byte value"))
     .map(|b| char::from(b));
 
-    // create counter of positions
+    // create counter of colors from program
+    let mut color_limit = 0;
     let mut color_counter = HashMap::new();
     for color in positions {
         if color_valid(color){
@@ -70,8 +71,43 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
         else{
             panic!("char \'{color}\' is not a valid color");
         }
+        color_limit = color_limit +1;
     }
-    todo!()
+
+    // While there are colors in color_counter, find optimal next color
+    // starting at 'r'
+    let mut current_pos = 'r';
+    let mut total_steps = 0;
+    for _ in 0..color_limit{
+        let optimal_sequence = sequence(current_pos);
+        for next_color in optimal_sequence{
+            let mut current_count = Option::None;
+            if let Some(count) = color_counter.get_mut(&next_color){
+                *count = *count - 1;
+                current_count = Some(*count);
+                 let steps = calc_steps(&current_pos, &next_color);
+                total_steps = total_steps + steps;
+                current_pos = next_color;
+            }
+            else {
+                continue; // to next optimum color
+            }
+            // cleanup
+            match current_count {
+                Some(0) => {
+                    color_counter.remove(&next_color);
+                }
+                _ => {}
+            }
+            break;
+
+        }
+        
+    }
+    if !color_counter.is_empty(){
+        panic!("color_counter should be empty by this point")
+    }
+    total_steps as usize
 }
 
 pub fn color_valid(c: char) -> bool{
@@ -106,6 +142,17 @@ mod tests {
     fn test_part1(input: &str, expected: usize) {
         let reader = BufReader::new(input.as_bytes());
         let result = solution1(reader);
+        assert_eq!(expected, result)
+    }
+
+    #[test_case("rybryb", 32; "example1")]
+    #[test_case("vrvbvg", 33; "example2")]
+    #[test_case("groovyyoyo", 55; "example3")]
+    #[test_case("groovyyoyo", 55; "example4")]
+    #[test_case("roygbvroygbvroygbv", 103; "example5")]
+    fn test_part2(input: &str, expected: usize) {
+        let reader = BufReader::new(input.as_bytes());
+        let result = solution2(reader);
         assert_eq!(expected, result)
     }
 

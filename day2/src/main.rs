@@ -5,7 +5,7 @@ use file2reader;
 
 fn main() {
     part1();
-    let _x = || part2();
+    part2();
 }
 fn part1() {
     println!("Calculating solution1...\n");

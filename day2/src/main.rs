@@ -1,4 +1,3 @@
-// mod parser;
 mod solution;
 
 use adventutils::runner;

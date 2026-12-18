@@ -1,0 +1,10 @@
+[package]
+name = "day3"
+version = "0.1.0"
+edition = "2024"
+
+[dependencies]
+adventutils = { path = "../adventutils" }
+
+[dev-dependencies]
+test-case = "3.4.1"

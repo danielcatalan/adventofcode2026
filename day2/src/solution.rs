@@ -81,10 +81,10 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
     for _ in 0..color_limit{
         let optimal_sequence = sequence(current_pos);
         for next_color in optimal_sequence{
-            let mut current_count = Option::None;
+            let current_count;
             if let Some(count) = color_counter.get_mut(&next_color){
                 *count = *count - 1;
-                current_count = Some(*count);
+                current_count = *count;
                  let steps = calc_steps(&current_pos, &next_color);
                 total_steps = total_steps + steps;
                 current_pos = next_color;
@@ -94,7 +94,7 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
             }
             // cleanup
             match current_count {
-                Some(0) => {
+                0 => {
                     color_counter.remove(&next_color);
                 }
                 _ => {}
@@ -118,7 +118,6 @@ pub fn color_valid(c: char) -> bool{
 }
 
 pub fn sequence(color: char) -> Vec<char>{
-    let c = color_to_value(color);
 
     let mut seq = Vec::new();
     for i in (1..=6).rev(){

@@ -1,4 +1,4 @@
 [workspace]
 resolver = "3"
 
-members = ["adventutils","day1", "day2", "file2reader"]
+members = ["adventutils","day1", "day2"]

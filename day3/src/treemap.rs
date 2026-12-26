@@ -22,6 +22,10 @@ impl TreeMap {
         self.trees.iter()
     }
 
+    pub fn tree_vec(&self) -> &Vec<(usize, usize)> {
+        &self.trees
+    }
+
     fn col_len(&self) -> usize {
         self.grid[0].len()
     }
@@ -30,6 +34,10 @@ impl TreeMap {
     }
 
     pub fn is_tree(&self, row: usize, col: usize) -> bool {
+        self.grid[row][col]
+    }
+
+    pub fn is_tree_isize(&self, row: isize, col: isize) -> bool {
         self.grid[row][col]
     }
 

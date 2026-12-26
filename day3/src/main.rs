@@ -1,5 +1,5 @@
-mod solution;
 mod parser;
+mod solution;
 mod treemap;
 
 use adventutils::runner;

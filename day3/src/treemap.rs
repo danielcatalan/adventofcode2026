@@ -38,6 +38,14 @@ impl TreeMap {
     }
 
     pub fn is_tree_isize(&self, row: isize, col: isize) -> bool {
+        if row < 0 || row >= self.grid.len() as isize {
+            return false;
+        }
+        let row = row as usize;
+        if col < 0 || col >= self.grid[row].len() as isize {
+            return false;
+        }
+        let col = col as usize;
         self.grid[row][col]
     }
 

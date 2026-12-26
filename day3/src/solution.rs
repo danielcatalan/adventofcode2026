@@ -1,4 +1,4 @@
-use std::{intrinsics::rotate_left, io::BufRead};
+use std::io::BufRead;
 
 use crate::{parser::parser, treemap::TreeMap};
 
@@ -65,9 +65,17 @@ fn is_tree(treemap: &TreeMap, tree1: &(usize, usize), tree2: &(usize, usize)) ->
     if !treemap.is_tree_isize(row3, col3) {
         return false;
     }
-    let tree3 = 
+    let tree3 = (row3, col3);
 
-    todo!()
+    // get tree4
+    let v3 = rotate(&v2);
+    let row4 = v3.0 + tree3.0 as isize;
+    let col4 = v3.1 + tree3.1 as isize;
+    if !treemap.is_tree_isize(row4, col4) {
+        return false;
+    }
+
+    return true;
 }
 
 fn rotate(v: &(isize, isize)) -> (isize, isize) {
@@ -138,17 +146,45 @@ mod tests_part2 {
     use test_case::test_case;
 
     static EXAMPLE1: (&str, usize) = (
-        "#..#..#
-.......
-.......
-#..#..#
-.......
-.......
-#..#..#",
+        "..#....
+....#..
+.#....#
+...#...
+#....#.
+..#....
+....#..",
         6,
     );
-
+    static EXAMPLE2: (&str, usize) = (
+        ".#...
+....#
+.....
+#....
+...#.",
+        1,
+    );
+    static EXAMPLE3: (&str, usize) = (
+        "#.###
+.##.#
+##.##
+.#.#.
+.##.#",
+        5,
+    );
+    static EXAMPLE4: (&str, usize) = (
+        "#######
+#######
+#######
+#######
+#######
+#######
+#######",
+        196,
+    );
     #[test_case(EXAMPLE1; "example1")]
+    #[test_case(EXAMPLE2; "example2")]
+    #[test_case(EXAMPLE3; "example3")]
+    #[test_case(EXAMPLE4; "example4")]
     fn test_solution(case: (&str, usize)) {
         let input = case.0;
         let expected = case.1;

@@ -30,6 +30,9 @@ fn get_min_instructions(barcode: &str) -> usize {
 
             if *c != b'?' {
                 instruction_placement[i].insert(*c);
+                if instruction_placement[i].len() > 1 {
+                    continue 'instr_loop;
+                }
             }
         }
 

@@ -1,3 +1,7 @@
+mod solution;
+
+use adventutils::runner;
+
 fn main() {
-    println!("Hello, world!");
+    runner(5, 1, solution::solution1);
 }

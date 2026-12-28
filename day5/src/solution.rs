@@ -1,6 +1,13 @@
+mod button;
+mod parse;
+
 use std::io::BufRead;
 
+use crate::solution::parse::parse_buttons;
+
 pub fn solution1<R: BufRead>(reader: R) -> usize {
+    let buttons = parse_buttons(reader);
+
     todo!()
 }
 

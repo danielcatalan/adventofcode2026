@@ -1,12 +1,11 @@
 use std::{fs::File, io::BufReader};
 
-
 pub fn runner<F>(day: usize, solutionnum: usize, solutionfn: F)
 where
-    F: Fn( BufReader<File>) -> usize
+    F: Fn(BufReader<File>) -> usize,
 {
     println!("Calculating solution{solutionnum}...");
-    let filename = format!("day{day}/input.txt");
+    let filename = format!("day{day}/input/input.txt");
     let reader = reader(&filename);
     let solution = solutionfn(reader);
     println!("Solution{solutionnum}: {solution}");

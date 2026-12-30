@@ -1,4 +1,6 @@
 use serde::Deserialize;
+use std::io;
+use std::path::Path;
 use std::{
     fs::{self, File},
     io::Write,
@@ -38,7 +40,19 @@ pub fn build(year: isize, day: isize) {
         .read_to_string()
         .unwrap();
 
-    let mut f = File::create(INPUT_FILE).unwrap();
+    let mut f = create_file_with_dirs(INPUT_FILE).unwrap();
 
     f.write_all(body.as_bytes()).unwrap();
+}
+
+fn create_file_with_dirs<P: AsRef<Path>>(path: P) -> io::Result<File> {
+    let path = path.as_ref();
+
+    // Create all missing parent directories
+    if let Some(parent) = path.parent() {
+        fs::create_dir_all(parent)?;
+    }
+
+    // Create (or truncate) the file
+    File::create(path)
 }

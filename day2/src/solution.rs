@@ -1,10 +1,8 @@
 use std::{collections::HashMap, io::BufRead};
 
 pub fn solution1<R: BufRead>(reader: R) -> usize {
-    let positions = reader
-        .bytes()
-        .map(|b| b.expect("Expected a byte value"))
-        .map(|b| char::from(b));
+    let line = reader.lines().next().unwrap().unwrap();
+    let positions = line.bytes().map(|b| char::from(b));
 
     // Run program
     let mut current_pos = 'r';
@@ -41,55 +39,50 @@ fn color_to_value(pos: char) -> isize {
     }
 }
 
-fn value_to_color(val: isize) -> char{
-    match val{
+fn value_to_color(val: isize) -> char {
+    match val {
         0 => 'r',
         1 => 'o',
         2 => 'y',
         3 => 'g',
         4 => 'b',
         5 => 'v',
-        _ => panic!("unexpected value {val}")
+        _ => panic!("unexpected value {val}"),
     }
 }
 
 pub fn solution2<R: BufRead>(reader: R) -> usize {
-    let positions = reader
-    .bytes()
-    .map(|b|b.expect("Could not get byte value"))
-    .map(|b| char::from(b));
+    let line = reader.lines().next().unwrap().unwrap();
+    let positions = line.bytes().map(|b| char::from(b));
 
     // create counter of colors from program
     let mut color_limit = 0;
     let mut color_counter = HashMap::new();
     for color in positions {
-        if color_valid(color){
+        if color_valid(color) {
             let count = color_counter.entry(color).or_insert(0);
             *count = *count + 1;
-
-        }
-        else{
+        } else {
             panic!("char \'{color}\' is not a valid color");
         }
-        color_limit = color_limit +1;
+        color_limit = color_limit + 1;
     }
 
     // While there are colors in color_counter, find optimal next color
     // starting at 'r'
     let mut current_pos = 'r';
     let mut total_steps = 0;
-    for _ in 0..color_limit{
+    for _ in 0..color_limit {
         let optimal_sequence = sequence(current_pos);
-        for next_color in optimal_sequence{
+        for next_color in optimal_sequence {
             let current_count;
-            if let Some(count) = color_counter.get_mut(&next_color){
+            if let Some(count) = color_counter.get_mut(&next_color) {
                 *count = *count - 1;
                 current_count = *count;
-                 let steps = calc_steps(&current_pos, &next_color);
+                let steps = calc_steps(&current_pos, &next_color);
                 total_steps = total_steps + steps;
                 current_pos = next_color;
-            }
-            else {
+            } else {
                 continue; // to next optimum color
             }
             // cleanup
@@ -100,27 +93,24 @@ pub fn solution2<R: BufRead>(reader: R) -> usize {
                 _ => {}
             }
             break;
-
         }
-        
     }
-    if !color_counter.is_empty(){
+    if !color_counter.is_empty() {
         panic!("color_counter should be empty by this point")
     }
     total_steps as usize
 }
 
-pub fn color_valid(c: char) -> bool{
+pub fn color_valid(c: char) -> bool {
     match c {
         'r' | 'o' | 'y' | 'g' | 'b' | 'v' => true,
-        _ => false
+        _ => false,
     }
 }
 
-pub fn sequence(color: char) -> Vec<char>{
-
+pub fn sequence(color: char) -> Vec<char> {
     let mut seq = Vec::new();
-    for i in (1..=6).rev(){
+    for i in (1..=6).rev() {
         let value = (color_to_value(color) + i) % 6;
         seq.push(value_to_color(value));
     }
@@ -176,7 +166,7 @@ mod tests {
         assert_eq!(seq[3], 'b');
         assert_eq!(seq[4], 'g');
         assert_eq!(seq[5], 'y');
-        
+
         //test 'b'
         let seq = sequence('b');
         assert_eq!(seq.len(), 6);
@@ -186,7 +176,5 @@ mod tests {
         assert_eq!(seq[3], 'o');
         assert_eq!(seq[4], 'r');
         assert_eq!(seq[5], 'v');
-
     }
-
 }

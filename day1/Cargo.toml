@@ -6,3 +6,6 @@ edition = "2024"
 [dependencies]
 # regex = "1.13.2"
 adventutils = { path = "../adventutils" }
+
+[build-dependencies]
+buildhelper = { path = "../buildhelper" }

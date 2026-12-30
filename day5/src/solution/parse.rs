@@ -13,6 +13,7 @@ pub fn parse_buttons<R: BufRead>(reader: R) -> Vec<Button> {
 }
 fn parse_all(input: &str) -> Vec<Button> {
     let mut buttons = Vec::new();
+    buttons.push(Button::Nothing);
 
     // parse numbers
     let mut numbers = parse_number(&input);
@@ -109,16 +110,17 @@ mod tests {
     fn test_parser() {
         let input = "[*5] [*6] [1] [oct] [0->8] [bksp] [7] [/3] [1->9]";
         let result = parse_all(input);
-        assert_eq!(result.len(), 9);
+        assert_eq!(result.len(), 10);
 
-        assert_matches!(result[0], Button::Number(1));
-        assert_matches!(result[1], Button::Number(7));
-        assert_matches!(result[2], Button::Mult(5));
-        assert_matches!(result[3], Button::Mult(6));
-        assert_matches!(result[4], Button::Divide(3));
-        assert_matches!(result[5], Button::Replace { a: 0, b: 8 });
-        assert_matches!(result[6], Button::Replace { a: 1, b: 9 });
-        assert_matches!(result[7], Button::Oct);
-        assert_matches!(result[8], Button::Backspace);
+        assert_matches!(result[0], Button::Nothing);
+        assert_matches!(result[1], Button::Number(1));
+        assert_matches!(result[2], Button::Number(7));
+        assert_matches!(result[3], Button::Mult(5));
+        assert_matches!(result[4], Button::Mult(6));
+        assert_matches!(result[5], Button::Divide(3));
+        assert_matches!(result[6], Button::Replace { a: 0, b: 8 });
+        assert_matches!(result[7], Button::Replace { a: 1, b: 9 });
+        assert_matches!(result[8], Button::Oct);
+        assert_matches!(result[9], Button::Backspace);
     }
 }

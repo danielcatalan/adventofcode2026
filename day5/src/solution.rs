@@ -1,14 +1,28 @@
 mod button;
 mod parse;
 
-use std::io::BufRead;
+use std::{collections::HashSet, io::BufRead};
 
 use crate::solution::parse::parse_buttons;
 
 pub fn solution1<R: BufRead>(reader: R) -> usize {
     let buttons = parse_buttons(reader);
 
-    todo!()
+    let mut distinct_numbers = HashSet::new();
+
+    for but1 in buttons.iter() {
+        for but2 in buttons.iter() {
+            for but3 in buttons.iter() {
+                let val = 0;
+                let val = but1.apply(val);
+                let val = but2.apply(val);
+                let val = but3.apply(val);
+                distinct_numbers.insert(val);
+            }
+        }
+    }
+
+    distinct_numbers.iter().sum()
 }
 
 #[cfg(test)]

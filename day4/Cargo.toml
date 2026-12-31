@@ -8,3 +8,6 @@ adventutils = { path = "../adventutils" }
 
 [dev-dependencies]
 test-case = "3.4.1"
+
+[build-dependencies]
+buildhelper = { path = "../buildhelper" }

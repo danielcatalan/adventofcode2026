@@ -137,6 +137,7 @@ name = "day4"
 version = "0.1.0"
 dependencies = [
  "adventutils",
+ "buildhelper",
  "test-case",
 ]
 

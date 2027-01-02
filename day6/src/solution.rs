@@ -1,6 +1,37 @@
-use std::io::BufRead;
+mod light;
+mod parser;
+
+use light::Light;
+use parser::parse_input;
+use std::{collections::HashMap, io::BufRead};
 
 pub fn solution1<R: BufRead>(reader: R) -> usize {
+    let instuctions = parse_input(reader);
+
+    // Create a pool of lights
+    let mut light_pool = HashMap::new();
+    for instruction in instuctions {
+        // Get or create light from ID
+        let light_id = instruction.light_id;
+        let light1 = light_pool.entry(light_id).or_insert(Light::new(light_id));
+
+        light1.add_connection(&instruction.other_lights);
+
+        // get or create other light and make connections
+        for other_id in instruction.other_lights {
+            let light_other = light_pool.entry(other_id).or_insert(Light::new(other_id));
+            light_other.make_connection(light_id);
+        }
+    }
+
+    // Find Corners
+    let corners: Vec<usize> = light_pool
+        .iter()
+        .map(|(_k, v)| v)
+        .filter(|light| light.is_corner())
+        .map(|light| light.id)
+        .collect();
+
     todo!()
 }
 
